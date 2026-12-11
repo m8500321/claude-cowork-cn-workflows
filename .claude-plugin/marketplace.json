@@ -1,0 +1,26 @@
+{
+  "name": "claude-cowork-cn-workflows",
+  "owner": {
+    "name": "CChello contributors",
+    "url": "https://github.com/m8500321/claude-cowork-cn-workflows"
+  },
+  "metadata": {
+    "description": "8 Chinese workflow templates and 4 installable Agent Skills for Claude Desktop Cowork (research literature matrix, financial report diff, safe folder organizer, repo onboarding).",
+    "version": "1.0.0",
+    "homepage": "https://m8500321.github.io/claude-cowork-cn-workflows/"
+  },
+  "plugins": [
+    {
+      "name": "cowork-cn-skills",
+      "description": "Four citation-first, preview-first Chinese workflow skills for Claude Desktop Cowork: literature matrix, financial diff, safe folder organizer, and repo onboarding.",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./skills/cowork-literature-matrix",
+        "./skills/cowork-financial-diff",
+        "./skills/cowork-safe-folder-organizer",
+        "./skills/cowork-repo-onboarding"
+      ]
+    }
+  ]
+}
