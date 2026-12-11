@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude 桌面版 Cowork 中文工作流浏览器 &amp; Prompt 定制器</title>
+  <meta name="description" content="8 套开箱即用的 Claude 桌面版 Cowork 中文工作流模板与 Global Instructions 配置器，支持按场景筛选、参数定制、一键复制与导出 Markdown。" />
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-dark: #92400e;
+      --ok: #15803d;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 18px 0 14px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .options-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .options-bar label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .options-bar select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .tag {
+      font-size: 11px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .card h2 { margin: 0; font-size: 16px; line-height: 1.4; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+    pre {
+      margin: 0;
+      background: #fafaf9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 190px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--accent-dark); }
+    .btn:hover { border-color: var(--accent); }
+    .btn.copied { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .section-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 24px;
+    }
+    .section-box h3 { margin: 0 0 10px; font-size: 16px; }
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--accent-dark); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">MIT 开源 · 纯本地浏览器运行 · 无数据上传</span>
+      <h1>Claude 桌面版 Cowork 中文工作流浏览器</h1>
+      <p class="sub">精选 8 套适合研发、科研、投研、法务与运营的本地工作流模板。按角色筛选、微调输出约束后，一键复制粘贴到 Claude 桌面版 Cowork 即可使用。</p>
+      <div class="controls" id="categoryBar"></div>
+    </header>
+
+    <div class="options-bar">
+      <strong>Prompt 定制选项：</strong>
+      <label>
+        输出语言
+        <select id="optLang">
+          <option value="zh">简体中文</option>
+          <option value="bilingual">中英双语对照</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="optPreview" checked /> 改动文件前先列预览表确认</label>
+      <label><input type="checkbox" id="optCitation" checked /> 强制标注来源文件名与页码</label>
+      <label><input type="checkbox" id="optTsv" /> 同步生成可导入 Excel 的 TSV/CSV</label>
+    </div>
+
+    <div class="grid" id="workflowGrid"></div>
+
+    <div class="section-box">
+      <h3>配套基础配置：Global Instructions（粘贴到 Settings → Cowork → Global Instructions）</h3>
+      <pre id="globalBox"></pre>
+      <div class="actions" style="max-width: 360px; margin-top: 10px;">
+        <button class="btn primary" id="copyGlobal">一键复制 Global Instructions</button>
+        <a class="btn" style="text-align:center;text-decoration:none;line-height:1.4;" href="https://github.com/m8500321/claude-cowork-cn-workflows" target="_blank" rel="noopener">查看完整 GitHub 仓库</a>
+      </div>
+    </div>
+
+    <footer>
+      <div>
+        配套开源工具：
+        <a href="https://m8500321.github.io/claude-desktop-cn-toolkit/?utm_source=github_pages&utm_medium=oss&utm_campaign=cowork_workflows" target="_blank" rel="noopener">环境体检与封号诊断台</a> ·
+        <a href="https://m8500321.github.io/delivery-evidence-check/?utm_source=github_pages&utm_medium=oss&utm_campaign=cowork_workflows" target="_blank" rel="noopener">交付核对台</a> ·
+        <a href="https://m8500321.github.io/token-bill-check/?utm_source=github_pages&utm_medium=oss&utm_campaign=cowork_workflows" target="_blank" rel="noopener">按量账单核对器</a>
+      </div>
+      <div>
+        需要国内直连运行官方原版 Claude 桌面版？了解 <a href="https://cchello.com/?utm_source=github_pages&utm_medium=oss&utm_campaign=cowork_workflows" target="_blank" rel="noopener">CChello（3P 网关 · 免费试用）</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const GLOBAL_TEXT = [
+      '1. 结论前置：先给核心结论与结构化表格，再展开背景与细节。',
+      '2. 安全边界：涉及批量重命名、移动、覆盖或删除本地文件前，必须先输出变更预览表等待确认。',
+      '3. 引用溯源：整理本地 PDF、Word、Excel 或 Markdown 文档时，每条关键数据必须标注来源文件名与页码。',
+      '4. 缺口诚实：原文未提供的信息直接标注「未提及」或「待核实」，严禁自行推算或编造引文。'
+    ].join('\n');
+
+    const WORKFLOWS = [
+      {
+        id: '01-research-literature-matrix',
+        cat: '科研学术',
+        title: '01. 科研文献精读与引文核对',
+        desc: '横向对比 3–10 篇 PDF 论文的研究问题、方法、数据集、指标与局限性，严控出处溯源。',
+        prompt: '请读取当前工作目录下的所有 PDF 论文，按「研究问题」「核心方法」「实验数据集」「关键指标对比」「作者指出的局限性」「口径差异备注」六个维度生成结构化对比矩阵 literature_matrix.md。原文未提供的字段填「原文未提及」，严禁自行推算；最后单独输出「待人工复核清单」。'
+      },
+      {
+        id: '02-financial-report-comparison',
+        cat: '金融投研',
+        title: '02. 财报与行业研报数据提取对比',
+        desc: '提取近三年营收、净利润、毛利率与管理层风险表述变化，标出会计口径差异。',
+        prompt: '请扫描当前目录内的所有财报与行业研报，提取报告期、币种单位、营业收入、归母净利润、毛利率、经营性现金流净额、研发费用及占比，生成 financial_comparison.md。若存在准则变更或 Non-GAAP 口径差异必须单独标出，并对比近两期管理层风险披露的新增与变化。'
+      },
+      {
+        id: '03-folder-cleanup-indexer',
+        cat: '通用办公',
+        title: '03. 杂乱项目文件夹安全归类与索引',
+        desc: '两步安全整理：先出预览表确认，再分类归档，零删除并生成 INDEX.md 与回滚对照表。',
+        prompt: '请扫描当前工作区所有文件（跳过隐藏目录与 .git），先按「需求方案 / 数据表格 / 合同交付 / 参考资料 / 待确认归档」提出分类与 YYYYMMDD-主题 命名建议，输出变更预览表并暂停等我确认。确认后再移动归位（严禁删除文件），并在根目录生成 INDEX.md 与 rename_log.csv。'
+      },
+      {
+        id: '04-codebase-onboarding-guide',
+        cat: '研发工程',
+        title: '04. 代码仓库 10 分钟接手与架构梳理',
+        desc: '通读 README、依赖配置与核心入口，产出含架构图、真实命令与目录职责表的上手文档。',
+        prompt: '请通读当前代码仓库的 README、依赖清单、构建脚本与核心入口文件，生成新成员 10 分钟上手指南 ONBOARDING.md，包含：主链路 Mermaid 架构图、真实可用的启动与测试命令、核心目录职责表、环境变量名清单（严禁读取或抄录 .env 真实密钥值）及常见报错排查。'
+      },
+      {
+        id: '05-contract-policy-diff',
+        cat: '法务合规',
+        title: '05. 合同 / 制度多版本差异审阅',
+        desc: '忽略纯排版改动，按高/中/低风险分级列出两版文档的实质性条款变化与待确认问题。',
+        prompt: '请对比当前目录下的 v1 与 v2 文档，忽略纯排版与标点变化，聚焦金额、付款周期、违约责任、知识产权、交付验收与时间节点等实质性条款变更，按高/中/低风险分级输出 diff_review.md（含条款号、v1 原文、v2 新文、潜在影响与建议确认问题）。'
+      },
+      {
+        id: '06-meeting-action-tracker',
+        cat: '通用办公',
+        title: '06. 会议纪要批量提取待办与风险',
+        desc: '从多场例会记录中汇总已拍板决策、待办责任人、截止日期与跨会议未决阻塞项。',
+        prompt: '请读取当前目录的所有会议记录，汇总生成 action_tracker.md：按日期倒序列出已拍板决策；提取每项待办的内容、负责人、截止日期与依赖项（原文未明确时写「待认领 / 待定」）；跨会议合并重复议题并标记连续两次未解决的阻塞风险。'
+      },
+      {
+        id: '07-weekly-data-reconciliation',
+        cat: '运营数据',
+        title: '07. 周报多表核对与异常口径排查',
+        desc: '核对多份 CSV/TSV/Excel 的重复单号、金额冲突与退款净额，输出五列可复核证据表。',
+        prompt: '请检查当前目录下的所有 CSV / TSV / Excel 文件，输出数据核对报告 reconciliation_report.md：检查表头、空白行与长编号格式；按主键找出重复记录与金额冲突行；区分实付、退款与净回款，不静默丢弃异常行；最后生成五列复核表（交付项 / 拟汇报口径 / 来源定位 / 核对状态 / 下一步）。'
+      },
+      {
+        id: '08-bilingual-tech-translation',
+        cat: '研发工程',
+        title: '08. 技术文档双语精翻与术语统一',
+        desc: '先建统一术语表 glossary.md，再批量输出自然克制的译文并保留代码与链接结构。',
+        prompt: '请将当前目录下的所有 Markdown 文档翻译为自然、克制的简体中文并输出到 zh-CN/ 子目录：先提取高频专有名词生成或遵循 glossary.md；保持代码块、CLI 命令、路径与链接原样；不夸大或删减原有限制与数字；完成后生成 translation_qa.md 列出歧义句供人工复核。'
+      }
+    ];
+
+    let activeCat = '全部';
+    const categories = ['全部', ...Array.from(new Set(WORKFLOWS.map(w => w.cat)))];
+
+    function buildPrompt(base) {
+      const addons = [];
+      if (document.getElementById('optLang').value === 'bilingual') {
+        addons.push('请以「简体中文 + 关键标题/术语保留英文对照」的双语形式输出。');
+      }
+      if (document.getElementById('optPreview').checked) {
+        addons.push('涉及创建、重命名或覆盖本地文件前，请先列出文件清单等我确认。');
+      }
+      if (document.getElementById('optCitation').checked) {
+        addons.push('每条关键数据和结论必须附带 `[来源文件名, 页码/行号]`。');
+      }
+      if (document.getElementById('optTsv').checked) {
+        addons.push('同时输出一份 UTF-8 编码的 `.tsv` 表格文件，方便直接导入 Excel 复核。');
+      }
+      return addons.length ? base + '\n\n附加约束：\n- ' + addons.join('\n- ') : base;
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (cat === activeCat ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => { activeCat = cat; renderCategories(); renderGrid(); };
+        bar.appendChild(btn);
+      });
+    }
+
+    function copyText(text, btn, defaultLabel) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = defaultLabel; btn.classList.remove('copied'); }, 1600);
+      });
+    }
+
+    function downloadMd(wf, promptText) {
+      const content = `# ${wf.title}\n\n> 适用分类：${wf.cat}\n\n## Prompt\n\n\`\`\`text\n${promptText}\n\`\`\`\n\n## Global Instructions 参考\n\n\`\`\`text\n${GLOBAL_TEXT}\n\`\`\`\n`;
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${wf.id}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('workflowGrid');
+      grid.innerHTML = '';
+      const list = activeCat === '全部' ? WORKFLOWS : WORKFLOWS.filter(w => w.cat === activeCat);
+      list.forEach(wf => {
+        const promptText = buildPrompt(wf.prompt);
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-top">
+            <h2>${wf.title}</h2>
+            <span class="tag">${wf.cat}</span>
+          </div>
+          <p>${wf.desc}</p>
+          <pre></pre>
+          <div class="actions">
+            <button class="btn primary" data-act="copy">复制 Prompt</button>
+            <button class="btn" data-act="dl">下载 .md</button>
+          </div>
+        `;
+        card.querySelector('pre').textContent = promptText;
+        const copyBtn = card.querySelector('[data-act="copy"]');
+        copyBtn.onclick = () => copyText(promptText, copyBtn, '复制 Prompt');
+        card.querySelector('[data-act="dl"]').onclick = () => downloadMd(wf, promptText);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('globalBox').textContent = GLOBAL_TEXT;
+    document.getElementById('copyGlobal').onclick = function () {
+      copyText(GLOBAL_TEXT, this, '一键复制 Global Instructions');
+    };
+    ['optLang', 'optPreview', 'optCitation', 'optTsv'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderGrid);
+    });
+
+    renderCategories();
+    renderGrid();
+  </script>
+</body>
+</html>

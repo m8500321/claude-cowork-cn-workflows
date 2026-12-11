@@ -1,48 +1,76 @@
-# Claude Desktop Cowork 中文高效率工作流模板库 (`claude-cowork-cn-workflows`)
+# Claude 桌面版 Cowork 中文高效率工作流模板库 (`claude-cowork-cn-workflows`)
 
-精选适合国内研发工程师、科研人员、金融/投研与运营团队使用的 **Claude Desktop Cowork** 本地工作流模板、Global Instructions 规范与避坑指南。
+[![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
+[![Workflows](https://img.shields.io/badge/Workflows-8%20Templates-blue.svg)](workflows/)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-4%20SKILL.md-green.svg)](skills/)
+[![Live Explorer](https://img.shields.io/badge/GitHub%20Pages-在线工作流定制器-orange.svg)](https://m8500321.github.io/claude-cowork-cn-workflows/)
+
+面向国内研发工程师、科研人员、金融投研、法务合规与运营团队的 **Claude 桌面版（Claude Desktop）Cowork** 本地工作流模板库、可安装 Agent Skills 与 `Global Instructions` 规范集合。
+
+> **在线即用（纯静态，无数据上传）**：[打开 Cowork 中文工作流浏览器 & Prompt 定制器](https://m8500321.github.io/claude-cowork-cn-workflows/) — 按角色筛选 8 套模板、勾选输出约束、一键复制或导出 `.md`。
 
 ---
 
-## 一、推荐基础配置（Global Instructions）
+## 一、8 套开箱即用的高频工作流模板
 
-在 `Claude Desktop -> Settings -> Cowork -> Global Instructions` 中填入：
+每套模板均包含「适用场景」「目录准备」「完整 Prompt」「人工复核要点」，点击即可查看详情：
 
-```text
-1. 结论前置：先给核心结论与结构化表格，再展开细节。
-2. 安全边界：涉及批量重命名、覆盖或删除本地文件前，必须先列出清单等待确认。
-3. 引用溯源：整理本地 PDF/Word 文档时，每条关键数据必须标注来源文件名与页码。
+| 编号 | 工作流模板 | 适用角色 | 核心交付物 | 源文件 |
+| --- | --- | --- | --- | --- |
+| 01 | 科研文献精读与引文核对 | 学术 / 硕博 | `literature_matrix.md` + `.tsv`（强制页码溯源） | [查看模板](workflows/01-research-literature-matrix.md) |
+| 02 | 财报与行业研报数据提取对比 | 金融 / 投研 | `financial_comparison.md` + `metrics.csv` | [查看模板](workflows/02-financial-report-comparison.md) |
+| 03 | 杂乱项目文件夹安全归类与索引 | 通用办公 | 预览确认表 + `INDEX.md` + `rename_log.csv` | [查看模板](workflows/03-folder-cleanup-indexer.md) |
+| 04 | 代码仓库 10 分钟接手与架构梳理 | 研发工程师 | `ONBOARDING.md`（含 Mermaid 架构图与真实命令） | [查看模板](workflows/04-codebase-onboarding-guide.md) |
+| 05 | 合同 / 制度多版本差异审阅 | 法务 / 产品 | `diff_review.md`（高/中/低风险分级对比） | [查看模板](workflows/05-contract-policy-diff.md) |
+| 06 | 会议纪要批量提取待办与风险 | 项目经理 / 团队 | `action_tracker.md` + `action_items.csv` | [查看模板](workflows/06-meeting-action-tracker.md) |
+| 07 | 周报多表核对与异常口径排查 | 运营 / 数据分析 | `reconciliation_report.md` + 五列证据复核表 | [查看模板](workflows/07-weekly-data-reconciliation.md) |
+| 08 | 技术文档双语精翻与术语统一 | 出海 / 内容团队 | `zh-CN/glossary.md` + 译文 + `translation_qa.md` | [查看模板](workflows/08-bilingual-tech-translation.md) |
+
+---
+
+## 二、标准可安装 Agent Skills (`skills/`)
+
+仓库内已将高频模板封装为符合开放规范的 `SKILL.md`（带标准 YAML frontmatter），可直接放进 Claude 桌面版、Claude Code 或其他兼容 Agent Skills 的本地工具目录复用：
+
+- [`skills/cowork-literature-matrix/SKILL.md`](skills/cowork-literature-matrix/SKILL.md) — 多篇 PDF 文献矩阵对比与出处核验
+- [`skills/cowork-financial-diff/SKILL.md`](skills/cowork-financial-diff/SKILL.md) — 多期财报提取与会计口径差异标注
+- [`skills/cowork-safe-folder-organizer/SKILL.md`](skills/cowork-safe-folder-organizer/SKILL.md) — 预览优先、零删除的安全文件夹整理
+- [`skills/cowork-repo-onboarding/SKILL.md`](skills/cowork-repo-onboarding/SKILL.md) — 代码仓库 10 分钟上手文档生成
+
+---
+
+## 三、推荐基础配置（Global Instructions）
+
+在 `Claude 桌面版 -> Settings -> Cowork -> Global Instructions` 中，按你的主要工作类型直接复制对应预设：
+
+- **通用办公版**：[`global-instructions/general-office.txt`](global-instructions/general-office.txt)
+- **科研学术版**：[`global-instructions/academic-research.txt`](global-instructions/academic-research.txt)
+- **研发工程版**：[`global-instructions/engineering-dev.txt`](global-instructions/engineering-dev.txt)
+
+---
+
+## 四、配套开源工具矩阵与国内运行说明
+
+本仓库由 [CChello](https://cchello.com/?utm_source=github&utm_medium=oss&utm_campaign=cowork_workflows) 社区贡献者维护，以下是我们同步开源的配套工具（均采用 MIT 协议，支持本地/离线运行）：
+
+| 开源项目 | 用途 | 在线入口 |
+| --- | --- | --- |
+| [`claude-desktop-cn-toolkit`](https://github.com/m8500321/claude-desktop-cn-toolkit) | Windows / macOS 只读环境体检脚本（`doctor.ps1` / `doctor.sh`）、数字签名核验与封号/KYC 诊断 | [在线诊断台](https://m8500321.github.io/claude-desktop-cn-toolkit/) |
+| [`delivery-evidence-check`](https://github.com/m8500321/delivery-evidence-check) | 给周报、客户需求与实验记录逐条标出处、查冲突的离线核对台 | [在线核对台](https://m8500321.github.io/delivery-evidence-check/) |
+| [`token-bill-check`](https://github.com/m8500321/token-bill-check) | 四类 Token（普通输入 / 输出 / 缓存读 / 缓存写）高精度按量账单核对器 | [在线计算器](https://m8500321.github.io/token-bill-check/) |
+
+- **国内接入参考**：如果暂时没有海外账号或信用卡，希望在 Windows / macOS 上直接运行官方原版 **Claude 桌面版**（含 Cowork 与本地工作区能力），可以了解基于网关接入的第三方服务 **[CChello](https://cchello.com/?utm_source=github&utm_medium=oss&utm_campaign=cowork_workflows)**（邮箱验证码开户、安装脚本校验官方安装包签名、按实际用量计费，支持先免费试用体验）。
+
+---
+
+## 五、本地校验与贡献
+
+欢迎提交新模板或改进建议，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。本地运行结构校验：
+
+```bash
+python scripts/validate_repo.py
 ```
-
----
-
-## 二、4 套开箱即用的高频工作流模板
-
-### 1. 科研文献精读与引文核对（学术/硕博）
-- **适用目录**：放入待对比的 3–10 篇 PDF 论文。
-- **Prompt**：
-  > 请读取当前目录下的所有 PDF 论文，按「研究问题」「核心方法」「实验数据集」「关键指标对比」「局限性」五个维度生成一份结构化对比矩阵 `literature_matrix.md`。所有数值必须严格来自原文并标注所在论文标题与页码，严禁自行推算。
-
-### 2. 财报 / 行业研报数据提取与对比（金融/咨询/商业分析）
-- **适用目录**：放入多份公开上市公司年报或行业白皮书。
-- **Prompt**：
-  > 扫描目录内所有财报文档，提取近三年营收、净利润、毛利率及管理层对风险因素的表述变化，生成 `financial_comparison.md` 与可用于 Excel 导入的 `metrics.csv`。对同一指标在不同报告中的口径差异单独标出。
-
-### 3. 杂乱项目文件夹秒级归类整理（通用办公）
-- **Prompt**：
-  > 扫描当前工作区所有文件，按「年份-项目主题-文件类型」提出重命名方案并先展示预览表等我确认；确认后自动创建分类子文件夹归位，并在根目录生成索引文件 `INDEX.md`。
-
-### 4. 代码仓库接手与架构梳理（研发工程师）
-- **Prompt**：
-  > 结合当前项目目录的 README、配置文件与核心路由模块，生成一份新成员 10 分钟上手指南 `ONBOARDING.md`，包含：启动命令、核心目录职责表、外部依赖清单与常见启动报错排查。
-
----
-
-## 三、国内环境运行说明
-
-- **环境体检**：如果遇到 Windows/macOS 打开空白、3P 策略不生效或签名核验问题，可使用配套只读脚本 [`claude-desktop-cn-toolkit`](https://github.com/m8500321/claude-desktop-cn-toolkit?utm_source=github&utm_medium=oss&utm_campaign=cowork_workflows)。
-- **国内稳定接入参考**：若无个人 Anthropic 账号或海外信用卡，可让官方原版 Claude Desktop 运行在官方公开的 **3P Gateway（第三方推理）** 模式（例如 [CChello](https://cchello.com/?utm_source=github&utm_medium=oss&utm_campaign=cowork_workflows)，国内直连、无需登录个人 Claude 账号、支持原版 Code 与 Cowork、邮箱注册送免费体验金、按量 5 折不过期）。
 
 ## License
 
-MIT
+本项目采用 [MIT License](LICENSE) 开源许可。© 2026 CChello contributors.
