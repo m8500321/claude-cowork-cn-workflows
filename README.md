@@ -1,8 +1,10 @@
 # Claude 桌面版 Cowork 中文高效率工作流模板库 (`claude-cowork-cn-workflows`)
 
+[![CI](https://github.com/m8500321/claude-cowork-cn-workflows/actions/workflows/validate.yml/badge.svg)](https://github.com/m8500321/claude-cowork-cn-workflows/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
-[![Workflows](https://img.shields.io/badge/Workflows-8%20Templates-blue.svg)](workflows/)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-4%20SKILL.md-green.svg)](skills/)
+[![Workflows](https://img.shields.io/badge/Workflows-10%20Templates-blue.svg)](workflows/)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-5%20SKILL.md-green.svg)](skills/)
+[![Claude 5.6 Ready](https://img.shields.io/badge/Claude_5.6-Opus_&_Sonnet_5.6-38bdf8.svg)](https://cchello.com/docs/claude-opus-5-6-sonnet-5-6?utm_source=github&utm_medium=oss&utm_campaign=cowork_workflows&utm_content=readme_badge)
 [![Live Explorer](https://img.shields.io/badge/GitHub%20Pages-在线工作流定制器-orange.svg)](https://m8500321.github.io/claude-cowork-cn-workflows/)
 
 面向国内研发工程师、科研人员、金融投研、法务合规与运营团队的 **Claude 桌面版（Claude Desktop）Cowork** 本地工作流模板库、可安装 Agent Skills 与 `Global Instructions` 规范集合。
@@ -11,7 +13,7 @@
 
 ---
 
-## 一、8 套开箱即用的高频工作流模板
+## 一、10 套开箱即用的高频工作流模板（已适配 Claude Opus 5.6 / Sonnet 5.6）
 
 每套模板均包含「适用场景」「目录准备」「完整 Prompt」「人工复核要点」，点击即可查看详情：
 
@@ -25,6 +27,8 @@
 | 06 | 会议纪要批量提取待办与风险 | 项目经理 / 团队 | `action_tracker.md` + `action_items.csv` | [查看模板](workflows/06-meeting-action-tracker.md) |
 | 07 | 周报多表核对与异常口径排查 | 运营 / 数据分析 | `reconciliation_report.md` + 五列证据复核表 | [查看模板](workflows/07-weekly-data-reconciliation.md) |
 | 08 | 技术文档双语精翻与术语统一 | 出海 / 内容团队 | `zh-CN/glossary.md` + 译文 + `translation_qa.md` | [查看模板](workflows/08-bilingual-tech-translation.md) |
+| 09 | **Claude 5.6 1M 整仓迁移与 400 清零** *(new)* | 研发 / 平台工程 | `migration_audit.md` + 修复补丁 + 512-token 缓存评估 | [查看模板](workflows/09-claude-56-codebase-migration.md) |
+| 10 | **Opus 5.6 高审美前端与 3D 交互原型** *(new)* | 产品 / 前端设计 | `design_tokens.json` + 响应式原型 + 验收清单 | [查看模板](workflows/10-opus-56-visual-3d-prototype.md) |
 
 ---
 
@@ -36,6 +40,7 @@
 - [`skills/cowork-financial-diff/SKILL.md`](skills/cowork-financial-diff/SKILL.md) — 多期财报提取与会计口径差异标注
 - [`skills/cowork-safe-folder-organizer/SKILL.md`](skills/cowork-safe-folder-organizer/SKILL.md) — 预览优先、零删除的安全文件夹整理
 - [`skills/cowork-repo-onboarding/SKILL.md`](skills/cowork-repo-onboarding/SKILL.md) — 代码仓库 10 分钟上手文档生成
+- [`skills/cowork-claude-56-audit/SKILL.md`](skills/cowork-claude-56-audit/SKILL.md) — Claude 5.6 破坏性参数与缓存失效只读审计 *(new)*
 
 ---
 
@@ -55,11 +60,13 @@
 
 | 开源项目 | 用途 | 在线入口 |
 | --- | --- | --- |
-| [`claude-desktop-cn-toolkit`](https://github.com/m8500321/claude-desktop-cn-toolkit) | Windows / macOS 只读环境体检脚本（`doctor.ps1` / `doctor.sh`）、数字签名核验与封号/KYC 诊断 | [在线诊断台](https://m8500321.github.io/claude-desktop-cn-toolkit/) |
+| [`claude-5-6-toolkit`](https://github.com/m8500321/claude-5-6-toolkit) | Claude 5.6 迁移 CLI、3 主题 512-token 缓存状态栏与 `PreToolUse` 安全网 | [在线工作台](https://m8500321.github.io/claude-5-6-toolkit/) |
+| [`agent-skills-zh`](https://github.com/m8500321/agent-skills-zh) | Addy Osmani 12.7 万★ 26 套生产级工程 Skill 中文与 5.6 适配版 | [在线浏览器](https://m8500321.github.io/agent-skills-zh/) |
+| [`claude-desktop-cn-toolkit`](https://github.com/m8500321/claude-desktop-cn-toolkit) | Windows / macOS 只读环境体检脚本（`doctor.ps1` / `doctor.sh`）、5.6 版本门控与封号/KYC 诊断 | [在线诊断台](https://m8500321.github.io/claude-desktop-cn-toolkit/) |
 | [`delivery-evidence-check`](https://github.com/m8500321/delivery-evidence-check) | 给周报、客户需求与实验记录逐条标出处、查冲突的离线核对台 | [在线核对台](https://m8500321.github.io/delivery-evidence-check/) |
 | [`token-bill-check`](https://github.com/m8500321/token-bill-check) | 四类 Token（普通输入 / 输出 / 缓存读 / 缓存写）高精度按量账单核对器 | [在线计算器](https://m8500321.github.io/token-bill-check/) |
 
-- **国内接入参考**：如果暂时没有海外账号或信用卡，希望在 Windows / macOS 上直接运行官方原版 **Claude 桌面版**（含 Cowork 与本地工作区能力），可以了解基于网关接入的第三方服务 **[CChello](https://cchello.com/?utm_source=github&utm_medium=oss&utm_campaign=cowork_workflows)**（邮箱验证码开户、安装脚本校验官方安装包签名、按实际用量计费，支持先免费试用体验）。
+- **国内接入参考**：如果暂时没有海外账号或信用卡，希望在 Windows / macOS 上直接运行官方原版 **Claude 桌面版（`20.3155.1` + `Code 2.1.358`，支持 Opus 5.6 / Sonnet 5.6）**，可参考 [Cowork 在线任务书生成器](https://cchello.com/tools/cowork-task-builder/?utm_source=github&utm_medium=oss&utm_campaign=cowork_workflows&utm_content=readme_builder) 与 **[CChello](https://cchello.com/docs/claude-opus-5-6-sonnet-5-6?utm_source=github&utm_medium=oss&utm_campaign=cowork_workflows&utm_content=readme_56_guide)**（邮箱验证码开户、安装脚本校验官方安装包签名、原生 512-token 缓存透传、按量 5 折先试后充）。
 
 ---
 
